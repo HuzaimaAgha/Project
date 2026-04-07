@@ -1,0 +1,215 @@
+#include<iostream>
+#include<iomanip>
+using namespace std;
+
+void addbook();
+void showbooks();
+void searchbook();
+void updatebooks();
+void deletebook();
+
+struct Library{
+	int id;
+	string author;
+	string title;
+	string category;
+	string availStatus;
+};
+
+int bookCount=0;
+const int SIZE=10;
+Library books[SIZE];
+int vacantID;
+
+int main(){
+	int choice;
+	do{
+		cout<<"        Book Management System        \n";
+		cout<<"======================================\n";
+		cout<<"1.Add a book\n";
+		cout<<"2.View all books\n";
+		cout<<"3.Search a book\n";
+		cout<<"4.Update information of a book\n";
+		cout<<"5.Delete a book\n";
+		cout<<"6.Exit\n";
+		cout<<"Enter Choice: ";
+		cin>>choice;
+		
+		switch(choice){
+			case 1: addbook();
+				break;
+			case 2: showbooks();
+				break;
+			case 3: searchbook();
+				break;
+			case 4: updatebooks();
+				break;	
+			case 5: deletebook();
+				break;
+			case 6:
+				cout<<"Exiting program...\n";
+				break;
+			default:
+				cout<<"Invalid choice! Please try again.\n\n";
+		}
+	}
+	while(choice!=6);
+	return 0;
+}
+
+void addbook(){
+	
+	
+	if(bookCount==SIZE){
+		cout<<"Storage full!\n";
+	}
+	else{
+		if(vacantID!=0){
+			books[bookCount].id=vacantID;
+			vacantID=0;	
+		}
+		else{
+			books[bookCount].id=bookCount+1;
+		}
+		cin.ignore();
+		cout<<"Enter title for book "<<bookCount+1<<endl;
+		getline(cin,books[bookCount].title);
+		cout<<"Enter author name for book "<<bookCount+1<<endl;
+		getline(cin,books[bookCount].author);
+		cout<<"Enter the category of book "<<bookCount+1<<endl;
+		getline(cin,books[bookCount].category);
+		cout<<"Enter the status of book "<<bookCount+1<<endl;
+		getline(cin,books[bookCount].availStatus);
+		bookCount++;
+		}
+}
+
+void showbooks(){
+	
+	if(bookCount==0){
+		cout<<"No books available. \n";
+	}
+	
+	else{
+		cout<<"\n----------------------------------------------------------------\n";
+		cout<<left<<setw(5)<<"ID"
+	    <<setw(20)<<"Title"
+    	<<setw(20)<<"Author"
+	    <<setw(15)<<"Category"
+	    <<setw(10)<<"Status"<<endl;
+		cout<<"----------------------------------------------------------------\n";
+	for(int i=0;i<bookCount;i++){
+	 	cout<<left<<setw(5)<<books[i].id
+     	<<setw(20)<<books[i].title
+	 	<<setw(20)<<books[i].author
+     	<<setw(15)<<books[i].category
+     	<<setw(10)<<books[i].availStatus<<endl;
+	}
+	cout<<"----------------------------------------------------------------\n";
+}
+}
+
+void searchbook(){
+	
+	int searchID;
+	bool found=false;
+	cout<<"Enter book ID: ";
+	cin>>searchID;
+	
+	for(int i=0;i<bookCount;i++){
+		if(books[i].id==searchID){
+			found=true;
+			cout<<"Book found!";
+			cout<<"\n-------------------------------------\n";
+			cout<<"ID: "<<books[i].id<<endl;
+			cout<<"Title: \""<<books[i].title<<"\""<<endl;
+			cout<<"Author: "<<books[i].author<<endl;
+			cout<<"Category: "<<books[i].category<<endl;
+			cout<<"Status: "<<books[i].availStatus<<endl;
+			cout<<"-------------------------------------\n";
+		}
+	}
+	if(!found){
+		cout<<"Book not found!\n";
+	}
+}
+
+void updatebooks(){
+	
+	char change;
+	int bookIndex=-1;
+	int ID;
+	cout<<"Enter book ID: ";
+	cin>>ID;
+	
+	for(int i=0;i<bookCount;i++){
+		if(books[i].id==ID){
+			bookIndex=i;
+		}
+	}
+	if(bookIndex==-1){
+		cout<<"Book not found\n";
+	}
+	else{
+	
+	cout<<"a.Change title\n";
+	cout<<"b.Change author name\n";
+	cout<<"c.Change category\n";
+	cout<<"d.Change status\n";
+	cout<<"Select your choice: ";
+	cin>>change;
+	
+	switch(change){
+		case 'a':	
+			cin.ignore();
+			cout<<"Enter new title "<<endl;
+			getline(cin,books[bookIndex].title);
+			cout<<"Change succesfully made.\n";
+			break;
+		case 'b':
+			cin.ignore();
+			cout<<"Enter new author name "<<endl;
+			getline(cin,books[bookIndex].author);
+			cout<<"Change succesfully made.\n";
+			break;
+		case 'c':
+			cin.ignore();
+			cout<<"Enter new category: "<<endl;
+			getline(cin,books[bookIndex].category);
+			cout<<"Change succesfully made.\n";
+			break;
+		case 'd':
+			cin.ignore();
+			cout<<"Enter new status: "<<endl;
+			getline(cin,books[bookIndex].availStatus);
+			cout<<"Change successfully made.\n";
+			break;
+		default:
+			cout<<"Invalid choice";
+		}
+	}
+
+}
+void deletebook(){
+	bool validID=false;
+	int delID;
+	
+	cout<<"Enter the ID of the book you want to delete: ";
+	cin>>delID;
+	vacantID=delID;
+	for(int j=0;j<bookCount;j++){
+		if(books[j].id==delID){
+			validID=true;
+			for(int k=j;k<bookCount-1;k++){
+			books[k]=books[k+1];
+			}
+			bookCount--;
+			cout<<"Deletion Successful.\n";
+			break;
+		 }
+	}
+	
+	if(!validID){
+		cout<<"Book not found\n";
+	}	
+}
