@@ -1,0 +1,200 @@
+#include<iostream>
+using namespace std;
+
+class Person{
+	protected:
+	string name,id;
+	int age;
+	public:
+	Person(string name="",string id="",int age=0){
+		this->name=name;
+		this->id=id;
+		this->age=age;
+	}
+	void setname(string n){name=n;}
+	string getname(){return name;}
+	void setid(string i){id=i;}
+	string getid(){return id;}
+	void setage(int a){age=a;}
+	int getage(){return age;}
+	
+	
+	
+	
+};
+
+class Doctor:public Person{
+	string specialization;
+	public:
+		Doctor(string name,string id,int age,string specialization):Person(name,id,age){
+			this->specialization=specialization;
+		}
+		
+		void setspec(string s){specialization=s;}
+		string getspec(){return specialization;}
+		
+};
+	
+
+class Patient:public Person{
+	string disease;
+	Doctor *d;
+	public:
+		Patient(string name="",string id="",int age=0,string disease="",Doctor *d=nullptr):Person(name,id,age){
+		this->disease=disease;
+		this->d=d;
+		}
+		
+		void setdisease(string d){disease=d;}
+		string getdisease(){return disease;}
+		void setdr(Doctor *dr){d=dr;}
+		
+		void display(){
+			cout<<"\n----------Patient Record----------\n";
+			cout<<"Name: "<<name;
+			cout<<"\nDisease: "<<disease;
+			cout<<"\n----------------------------------\n";
+		}
+		void display(bool detailed){
+			if(detailed){
+				cout<<"\n----------Patient Record----------\n";
+				cout<<"Name: "<<name
+				<<"\nID: "<<id
+				<<"\nAge: "<<age<<endl;
+				cout<<"Disease: "<<disease;
+				cout<<"\n----------------------------------\n";
+			}
+			else{
+				cout<<"\n----------Patient Record----------\n";
+				cout<<"Name: "<<name;
+				cout<<"\n----------------------------------\n";
+			}
+			
+			}
+		
+		
+		void assignDr(Doctor *d){
+		cout<<"\nDr. "<<d->getname()<<" is assigned to "
+		<<getname()<<endl;		}
+	
+};
+ 	
+
+
+class Appointment{
+	string date;
+	Patient *p;
+	Doctor *d;
+	public:
+		Appointment(string date="",Patient *p=nullptr,Doctor *d=nullptr){
+			this->d=d;
+			this->p=p;
+			this->date=date;
+		}
+		void setdate(string d){date=d;}
+		string getdate(){return date;}
+		
+		void createAppointment(Patient *p,Doctor *d,string date){
+			
+			cout<<"-------- "<<p->getname()<<"'s Appointment--------------";
+			cout<<"\nDr. "<<d->getname()
+			<<"\nDate: "<<date
+			<<"\n---------------------------------------------\n";
+			
+		}
+		
+	
+		
+};
+
+class Bill{
+	double billAmount;
+	Patient *p;
+	public:
+		Bill(double billAmount=0.0,Patient *p=nullptr){
+			this->p=p;
+			this->billAmount=billAmount;
+		}
+		void setBill(double b){billAmount=b;}
+		double getBill(){return billAmount;}
+		
+		void generateBill(double bill,Patient *p){
+			
+			cout<<p->getname()<<"'s Bill: $"<<bill<<endl;
+		}
+};
+
+class HospitalSystem{
+	Patient patients[5];
+	int patientCount=0;
+	Patient *p;
+	public:
+	
+	//overloading
+	void Patientrecord(Patient *p,bool det){
+		p->display(det);
+	}
+	void Patientrecord(Patient *p){
+		p->display();
+	}
+	void registerPatient(Patient *p){
+
+			cout<<"\n--------Patient Registration Form-------\n";
+			string name,disease,id;
+			int age;
+			cout<<"Enter Name: ";
+			cin>>name;
+			p->setname(name);
+			cout<<"Enter ID: ";
+			cin>>id;
+			p->setid(id);
+			cout<<"Enter Age: ";
+			cin>>age;
+			p->setage(age);
+			cout<<"Enter Disease: ";
+			cin>>disease;
+			p->setdisease(disease);
+			
+			patients[patientCount] = *p;
+
+    		cout << "Registration successful!";
+    		cout<<"\n-----------------------------------------\n";
+    		patientCount++;	
+		}
+		void assignDr(Patient *p,Doctor *d){
+			p->assignDr(d);
+		}
+
+		
+};
+int main(){
+	
+	HospitalSystem h;
+	Doctor d1("Edward","001",44,"FCPS");
+	Patient p1,p2,p3;
+	Appointment a;
+	Bill b;
+	
+	h.registerPatient(&p1);
+	h.assignDr(&p1,&d1);
+	h.Patientrecord(&p1);
+	a.createAppointment(&p1,&d1,"13-02-2026");
+	b.generateBill(450.0,&p1);
+	
+	h.registerPatient(&p2);
+	h.assignDr(&p2,&d1);
+	h.Patientrecord(&p2,1);
+	a.createAppointment(&p2,&d1,"13-02-2026");
+	b.generateBill(450.0,&p2);
+	
+	h.registerPatient(&p3);
+	h.assignDr(&p3,&d1);
+	h.Patientrecord(&p3,0);
+	a.createAppointment(&p3,&d1,"13-02-2026");
+	b.generateBill(450.0,&p3);
+	
+	
+	
+	}
+	
+	             
